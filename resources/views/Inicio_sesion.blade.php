@@ -87,7 +87,7 @@
                     </div>
 
                     <p class="register-footer">
-                        ¿No tienes una cuenta? <a href="{{ route('Login-usuario') }}">Regístrate</a>
+                        ¿No tienes una cuenta? <a href="{{ route('Inicio_sesion') }}">Regístrate</a>
                     </p>
                 </div>
             </section>

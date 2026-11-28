@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Bahia extends Model
 {
-    Protected $table = 'ingresosalida';
+    Protected $table = 'bahia';
     protected $primaryKey = 'id_bahia';
     public $timestamps = false;
 

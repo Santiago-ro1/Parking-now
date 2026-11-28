@@ -166,7 +166,7 @@ formBuscar.addEventListener('submit', function(evento){
     };
     
     localStorage.setItem('busquedaActual', JSON.stringify(datosBusqueda));
-    window.location.href = 'Reserva.HTML'
+    window.location.href = '/reserva'
 });
 //Options de ña fecha
 const fechaReserva = document.getElementById('Fecha');

@@ -42,10 +42,10 @@
                 <div class="panel-sesion oculto">
                     <ul>
                         <li class="perfil-button">
-                            <a href="{{ route('Perfil_usuario') }}" class="perfil-texto"><p>Mi cuenta <i class="fa-solid fa-circle-user"></i></p></a>
+                            <a href="{{ route('Perfil-usuario') }}" class="perfil-texto"><p>Mi cuenta <i class="fa-solid fa-circle-user"></i></p></a>
                         </li>
                         <li class="perfil-button">
-                            <a href="{{ route('Cerrar_sesion') }}" class="perfil-texto"><p>Cerrar Sesion <i class="fa-solid fa-arrow-right-from-bracket"></i></p></a>
+                            <a href="{{ route('logout') }}" class="perfil-texto"><p>Cerrar Sesion <i class="fa-solid fa-arrow-right-from-bracket"></i></p></a>
                         </li>
                     </ul>
                 </div>

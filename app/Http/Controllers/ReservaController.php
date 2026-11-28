@@ -16,7 +16,7 @@ class ReservaController extends Controller
     {
         $reservas = Reserva::with('bahia.parqueadero', 'usuario')->get();
 
-        return view('reservas.index', compact('reservas'));
+        return view('Reserva', compact('reservas'));
     }
 
     /**
