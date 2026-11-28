@@ -87,7 +87,11 @@
                     </div>
 
                     <p class="register-footer">
+<<<<<<< HEAD
                         ¿No tienes una cuenta? <a href="{{ route('Inicio_sesion') }}">Regístrate</a>
+=======
+                        ¿No tienes una cuenta? <a href="{{ route('register.show') }}">Regístrate</a>
+>>>>>>> 2475f9c (feat: agregar vistas y estilos de convenios y pqrs y actualizar rutas)
                     </p>
                 </div>
             </section>

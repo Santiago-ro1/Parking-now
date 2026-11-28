@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+@vite(['resources/css/PQRS.css','resources/js/PQRS.js'])
 </head>
 <body>
     <header>
-        <a href="/Index.html" class="logo-link"><img src="/images/Logo_parkingnow.png" alt="" class="Parking-now"></a>
+        <a href="{{ route('Index')}}" class="logo-link"><img src="{{ asset('/images/Logo_parkingnow.png') }}" alt="" class="Parking-now"></a>
         <div class="right">
             <div class="notificacion">
                 <i class="fa-solid fa-bell"></i>

@@ -61,7 +61,7 @@
                 <li><button class="nav" onclick="window.location.href='/Perfil-usuario.html'">Mi perfil</button></li>
             </ul>
             <div class="sidebar-footer">
-                <img src="{{ asset('images/Sidebarsinfondo.png') }}" alt="" class="ciudad">
+                <img src="{{ asset() }}" alt="" class="ciudad">
                 <p class="text-footer">Tu parqueadero ideal,</p>
                 <p style="color: #00CFE8;" class="text-footer">siempre cerca</p>
             </div>

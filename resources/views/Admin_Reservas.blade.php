@@ -67,7 +67,7 @@
 
                 <a href="#">
                     <i class="fa-regular fa-messages"></i>
-                    <span>PQRS</span>
+                    <span>PQRS y Reseñas</span>
                 </a>
 
                 <a href="#">

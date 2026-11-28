@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservas | Parking-now</title>
-    <link rel="shortcut icon" href="{{ asset('images/LOGO1.1.png') }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset('images/LOGO1.1.png') }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,8 +15,7 @@
 
     <header class="encabezado">
         <a href="{{ route('Index') }}">
-        <img src="{{ asset('images/Logofsinfondo.png') }}" width="25%" alt="">
-        </a>
+            <img src="{{ asset('images/Logofsinfondo.png') }}" width="25%" alt="Logo Parking-now">
         </a>
 
         <nav class="navegacion">
@@ -41,7 +39,7 @@
 
     <main class="contenedor">
 
-        <form class="buscador" action="mapa-parqueaderos.html" method="get">
+        <form class="buscador" action="{{ route('Reserva') }}" method="get">
             <div class="campo-busqueda">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input
@@ -69,15 +67,132 @@
                 <input type="time" id="hora" name="hora">
             </div>
 
-            <div class="campo-filtro">
-                <label for="vehiculo">
-                    <i class="fa-solid fa-car"></i>
-                    Vehículo
-                </label>
-                <select id="vehiculo" name="vehiculo">
-                    <option value="carro">Carro</option>
-                    <option value="moto">Moto</option>
-                </select>
+            <div class="selector-vehiculo-wrapper">
+                <button
+                    type="button"
+                    class="campo-filtro disparador-vehiculo"
+                    id="btn-toggle-vehiculo"
+                    aria-expanded="false"
+                    aria-controls="panel-vehiculo"
+                >
+                    <span class="vehiculo-encabezado">
+                        <i class="fa-solid fa-car" id="icono-vehiculo-barra"></i>
+                        <span>Vehículo</span>
+                    </span>
+                    <span class="vehiculo-resumen-linea">
+                        <strong id="resumen-vehiculo-texto">Carro · Chevrolet Onix</strong>
+                        <i class="fa-solid fa-chevron-down" id="flecha-vehiculo"></i>
+                    </span>
+                </button>
+
+                <input type="hidden" id="vehiculo" name="vehiculo" value="Carro">
+                <input type="hidden" id="vehiculo-marca-valor" name="marca" value="Chevrolet">
+                <input type="hidden" id="vehiculo-modelo-valor" name="modelo" value="Onix">
+                <input type="hidden" id="vehiculo-anio-valor" name="anio" value="2024">
+                <input type="hidden" id="vehiculo-placa-valor" name="placa" value="ABC123">
+                <input type="hidden" id="vehiculo-color-valor" name="color" value="Gris">
+                <input type="hidden" id="vehiculo-estado-valor" name="estado_vehiculo" value="">
+
+                <div class="panel-vehiculo" id="panel-vehiculo" hidden>
+                    <div class="panel-vehiculo-cabecera">
+                        <span>Datos del vehículo</span>
+                        <button type="button" class="cerrar-panel-vehiculo" id="cerrar-panel-vehiculo" aria-label="Cerrar panel de vehículo">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- 1. Tipo de vehículo -->
+                    <div class="bloque-paso-vehiculo">
+                        <label class="titulo-paso-vehiculo">1. Tipo de vehículo</label>
+                        <div class="opciones-tipo-vehiculo" role="radiogroup" aria-label="Tipo de vehículo">
+                            <button type="button" class="opcion-tipo activo" data-tipo="Carro" data-icono="fa-car">
+                                <i class="fa-solid fa-car"></i>
+                                <span>Carro</span>
+                            </button>
+                            <button type="button" class="opcion-tipo" data-tipo="Moto" data-icono="fa-motorcycle">
+                                <i class="fa-solid fa-motorcycle"></i>
+                                <span>Moto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="divisor-panel-vehiculo">
+
+                    <!-- 2. Marca -->
+                    <div class="bloque-paso-vehiculo">
+                        <label class="titulo-paso-vehiculo" for="select-marca-panel">2. Marca</label>
+                        <div class="tarjeta-marca-panel">
+                            <span class="insignia-marca" id="insignia-marca-panel">CH</span>
+                            <div class="marca-info-panel">
+                                <select id="select-marca-panel" class="select-marca-limpio">
+                                    <option value="Chevrolet" selected>Chevrolet</option>
+                                    <option value="Mazda">Mazda</option>
+                                    <option value="Renault">Renault</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Kia">Kia</option>
+                                    <option value="Nissan">Nissan</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Volkswagen">Volkswagen</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="Suzuki">Suzuki</option>
+                                    <option value="Otra">Otra</option>
+                                </select>
+                                <small id="subtitulo-marca-panel">Marca seleccionada</small>
+                            </div>
+                            <i class="fa-solid fa-chevron-down flecha-marca-panel"></i>
+                        </div>
+
+                        <div class="mini-campo-vehiculo campo-otra-marca" id="contenedor-otra-marca" hidden>
+                            <label for="input-otra-marca">Escribe la marca</label>
+                            <input type="text" id="input-otra-marca" placeholder="Ingresa el nombre de la marca">
+                        </div>
+                    </div>
+
+                    <hr class="divisor-panel-vehiculo">
+
+                    <!-- 3. Modelo, año, placa y color -->
+                    <div class="bloque-paso-vehiculo">
+                        <label class="titulo-paso-vehiculo">3. Modelo, año, placa y color</label>
+                        <div class="grid-datos-vehiculo">
+                            <div class="mini-campo-vehiculo">
+                                <label for="input-modelo-panel">Modelo</label>
+                                <input type="text" id="input-modelo-panel" value="Onix" placeholder="Ej. Onix">
+                            </div>
+                            <div class="mini-campo-vehiculo">
+                                <label for="input-anio-panel">Año</label>
+                                <input type="text" id="input-anio-panel" value="2024" placeholder="Ej. 2024">
+                            </div>
+                            <div class="mini-campo-vehiculo">
+                                <label for="input-placa-panel">Placa</label>
+                                <input type="text" id="input-placa-panel" value="ABC123" placeholder="Ej. ABC123">
+                            </div>
+                            <div class="mini-campo-vehiculo">
+                                <label for="input-color-panel">Color</label>
+                                <input type="text" id="input-color-panel" value="Gris" placeholder="Ej. Gris">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divisor-panel-vehiculo">
+
+                    <!-- 4. Estado del vehículo -->
+                    <div class="bloque-paso-vehiculo">
+                        <label class="titulo-paso-vehiculo" for="input-estado-vehiculo">4. Estado del vehículo</label>
+                        <textarea
+                            id="input-estado-vehiculo"
+                            class="textarea-estado-vehiculo"
+                            rows="2"
+                            placeholder="Describe libremente el estado de tu vehículo (ej. buen estado general, rayón leve en puerta derecha, llantas nuevas...)"
+                        ></textarea>
+                    </div>
+
+                    <div class="acciones-panel-vehiculo">
+                        <button type="button" class="boton-aceptar-vehiculo" id="btn-aceptar-vehiculo">
+                            <i class="fa-solid fa-check"></i>
+                            Aceptar
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <button type="submit" class="boton-buscar">
@@ -290,98 +405,70 @@
 
     </main>
 
-<footer id="contacto">
+    <footer id="contacto">
 
         <div class="contenido-footer">
 
             <div class="footer-logo">
-
                 <img src="{{ asset('images/Logo_parkingnow.png') }}" alt="Parking-now">
-
                 <p>
                     Estaciona sin complicaciones.
                 </p>
-
             </div>
 
-
             <div class="footer-columna">
-
                 <h3>
                     Parking-now
                 </h3>
-
                 <a href="#">
                     Inicio
                 </a>
-
                 <a href="#servicios">
                     Servicios
                 </a>
-
                 <a href="#tarifas">
                     Tarifas
                 </a>
-
             </div>
 
-
             <div class="footer-columna">
-
                 <h3>
                     Ayuda
                 </h3>
-
                 <a href="#">
                     Preguntas frecuentes
                 </a>
-
                 <a href="#">
                     Contacto
                 </a>
-
                 <a href="#">
                     PQRS
                 </a>
-
             </div>
 
-
             <div class="footer-columna">
-
                 <h3>
                     Síguenos
                 </h3>
-
                 <div class="redes">
-
-                    <a href="https://www.instagram.com/parking.nowoficial/" target="_blank" rel="noopener neroferrer">
+                    <a href="https://www.instagram.com/parking.nowoficial/" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-
                     <a href="https://www.facebook.com/profile.php?fb_profile_edit_entry_point=%7B%22click_point%22%3A%22edit_profile_button%22%2C%22feature%22%3A%22profile_header%22%7D&id=61594867521056&sk=about" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
                 </div>
-
             </div>
 
         </div>
 
-
         <div class="copyright">
-
             <p>
                 © 2026 Parking-now. Todos los derechos reservados.
             </p>
-
         </div>
 
     </footer>
-
-
-<script src="../Javascript/Reserva.js"></script>
-
 
 </body>
 </html>
