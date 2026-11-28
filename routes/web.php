@@ -4,9 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ReservaController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
 
 //Ruta para ver lal lista de reservas
 Route::get('/reservas', [ReservaController::class, 'index']);
@@ -49,3 +47,21 @@ Route::get('/reserva', [ReservaController::class, 'index'])->name('reservas.inde
 //Rutas para registro
 Route::get('/Login-usuario', [AuthController::class, 'showRegister'])->name('register.show');
 Route::post('/Login-usuario', [AuthController::class, 'register'])->name('register.store');
+
+//inicio sesion
+
+Route::get('/Inicio_sesion', [AuthController::class, 'showLogin'])->name('Inicio_sesion');
+Route::post('/Inicio_sesion', [AuthController::class, 'login'])->name('login.store');
+
+//Cerrar sesion
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+//Rutas Destino segun rol
+
+Route::get('/Administrador', function () {
+    return view('Administrador');
+})->name('Administrador');
+
+Route::get('/Dashboard_usuario', function () {
+    return view('Dashboard_usuario');
+})->name('Dashboard_usuario');

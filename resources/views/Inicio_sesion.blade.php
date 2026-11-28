@@ -41,12 +41,13 @@
                         <p>Ingresa tus credenciales para acceder a tu cuenta</p>
                     </div>
 
-                    <form action="#" method="POST">
+                    <form action="{{ route('login.store') }}" method="POST">
+                        @csrf
                         <div class="input-group">
                             <label for="email">Correo electrónico</label>
                             <div class="input-field">
                                 <i class="fa-regular fa-envelope left-icon"></i>
-                                <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                                <input type="email" id="email" name="correo_electronico" placeholder="ejemplo@correo.com" required>
                             </div>
                         </div>
 
@@ -54,7 +55,7 @@
                             <label for="password">Contraseña</label>
                             <div class="input-field">
                                 <i class="fa-solid fa-lock left-icon"></i>
-                                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                                <input type="password" id="password" name="contrasena" placeholder="••••••••" required>
                                 <button type="button" class="toggle-password" onclick="togglePassword()" aria-label="Mostrar contraseña">
                                     <i class="fa-regular fa-eye" id="eye-icon"></i>
                                 </button>

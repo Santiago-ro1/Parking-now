@@ -41,7 +41,7 @@
                     Iniciar sesión
                 </a>
 
-                <a href="{{ route('Login-usuario') }}" class="btn-cuenta">
+                <a href="{{ route('register.show') }}" class="btn-cuenta">
                     Crear cuenta
                 </a>
 
