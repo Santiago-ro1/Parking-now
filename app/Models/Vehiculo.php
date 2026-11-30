@@ -37,4 +37,9 @@ class Vehiculo extends Model
     {
         return $this->hasMany(Reserva::class);
     }
+
+    public function estado()
+{
+    return $this->belongsTo(EstadoVehiculo::class, 'id_estado', 'id_estado');
+}
 }

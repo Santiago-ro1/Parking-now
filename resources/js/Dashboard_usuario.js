@@ -60,13 +60,29 @@ formVehiculo.addEventListener('submit', function(evento){
     const placa = document.getElementById('placa').value;
     const color = document.getElementById('color').value;
 
-    const nuevaOpcion = document.createElement('option');
+    const vehiculoData = {
+        tipo_vehiculo: tipoSeleccionado,
+        marca: marca,
+        linea: modelo,
+        anio: anio,
+        placa: placa,
+        color: color
+    };
+
+    sessionStorage.setItem('vehiculoNuevo', JSON.stringify(vehiculoData));
+
+   const nuevaOpcion = document.createElement('option');
     nuevaOpcion.value = placa;
     nuevaOpcion.textContent = `${marca} ${modelo} ${anio} - ${placa}`;
-
+    nuevaOpcion.dataset.tipo = tipoSeleccionado;
+    nuevaOpcion.dataset.marca = marca;
+    nuevaOpcion.dataset.linea = modelo;
+    nuevaOpcion.dataset.anio = anio;
+    nuevaOpcion.dataset.color = color;
+    
     selectVehiculo.appendChild(nuevaOpcion);
     selectVehiculo.value = placa;
-
+    
     formVehiculo.reset();
     cerrarModal();
 });
@@ -154,19 +170,75 @@ modalDetalles.addEventListener('click', function(evento){
 //Enlace hacia buscar disponibilidad
 const formBuscar = document.querySelector('.search form');
 
-formBuscar.addEventListener('submit', function(evento){
+formBuscar.addEventListener('submit', function (evento) {
     evento.preventDefault();
 
-        const datosBusqueda = {
+    const selectParq = document.getElementById('parqueadero');
+const opcionParq = selectParq && selectParq.selectedIndex >= 0
+    ? selectParq.options[selectParq.selectedIndex]
+    : null;
+
+    const tieneSeleccion = selectParq && selectParq.selectedIndex > 0 && opcionParq;
+
+const parqueaderoSeleccionado = tieneSeleccion
+    ? {
+        id: selectParq.value || opcionParq.dataset.nombre,
+        nombre: opcionParq.dataset.nombre || opcionParq.textContent.trim(),
+        zona: opcionParq.dataset.zona || '',
+        capacidad: Number(opcionParq.dataset.capacidad || 0),
+        tarifa: opcionParq.dataset.tarifa || ''
+    }
+    : null;
+
+// Top 3 parqueaderos con más capacidad a partir de las opciones disponibles en el select
+const top3Parqueaderos = Array.from(selectParq?.options || [])
+    .filter((opt) => opt.value !== '')
+    .map((opt) => ({
+        id: opt.value,
+        nombre: opt.dataset.nombre || opt.textContent.trim(),
+        zona: opt.dataset.zona || '',
+        capacidad: Number(opt.dataset.capacidad || 0),
+        tarifa: opt.dataset.tarifa || ''
+    }))
+    .sort((a, b) => b.capacidad - a.capacidad)
+    .slice(0, 3);
+
+    sessionStorage.setItem('parqueaderoSeleccionado', JSON.stringify(parqueaderoSeleccionado));
+    sessionStorage.setItem('top3Parqueaderos', JSON.stringify(top3Parqueaderos));
+
+    const selectVehiculo = document.getElementById('Vehiculo');
+    const opcion = selectVehiculo.options[selectVehiculo.selectedIndex];
+
+    if (selectVehiculo && selectVehiculo.value && selectVehiculo.value !== 'agregar' && opcion) {
+        const vehiculoExistente = {
+            tipo_vehiculo: opcion.dataset.tipo || 'Carro',
+            marca: opcion.dataset.marca || '',
+            linea: opcion.dataset.linea || opcion.dataset.modelo || '',
+            anio: opcion.dataset.anio || '',
+            placa: opcion.value || '',
+            color: opcion.dataset.color || ''
+        };
+        sessionStorage.setItem('vehiculoNuevo', JSON.stringify(vehiculoExistente));
+    }
+
+    const datosBusqueda = {
         zona: document.getElementById('zona').value,
         parqueadero: document.getElementById('parqueadero').value,
-        vehiculo: document.getElementById('Vehiculo').value,
+        vehiculo: selectVehiculo ? selectVehiculo.value : '',
+        vehiculoDatos: opcion && selectVehiculo && selectVehiculo.value !== 'agregar'
+            ? {
+                placa: opcion.value || '',
+                marca: opcion.dataset.marca || '',
+                linea: opcion.dataset.linea || opcion.dataset.modelo || '',
+                anio: opcion.dataset.anio || ''
+            }
+            : null,
         fecha: document.getElementById('Fecha').value,
         hora: document.getElementById('hora-entrada').value
     };
-    
+
     localStorage.setItem('busquedaActual', JSON.stringify(datosBusqueda));
-    window.location.href = '/reserva'
+    window.location.href = '/Reserva';
 });
 //Options de ña fecha
 const fechaReserva = document.getElementById('Fecha');
@@ -190,3 +262,29 @@ for (let i = 0; i< 3; i++){
 }
 localStorage.getItem('busquedaActual')
 
+//Li parking 3
+document.querySelectorAll('.parking-lot .lot[data-nombre]').forEach((item) => {
+    item.addEventListener('click', () => {
+        const nombre = (item.dataset.nombre || '').trim();
+        if (!nombre) return;
+
+        const seleccionado = {
+            id: item.dataset.id || '',
+            nombre,
+            capacidad: Number(item.dataset.capacidad || 0),
+            tarifa: item.dataset.tarifa || '',
+            horario: item.dataset.horario || ''
+        };
+
+        sessionStorage.setItem('parqueaderoSeleccionado', JSON.stringify(seleccionado));
+        sessionStorage.setItem('nombreParqueaderoReserva', nombre);
+
+        const busquedaActual = JSON.parse(localStorage.getItem('busquedaActual') || '{}');
+        busquedaActual.zona = nombre;
+        busquedaActual.parqueadero = item.dataset.id || nombre;
+        busquedaActual.parqueaderoDatos = seleccionado;
+        localStorage.setItem('busquedaActual', JSON.stringify(busquedaActual));
+
+        window.location.href = '/Reserva';
+    });
+});

@@ -55,9 +55,9 @@
     <div class="mid">
         <aside class="sidebar">
             <ul>
-                <li><button class="nav" onclick="window.location.href='/Dashboard_usuario.html'">Inicio</button></li>
+                <li><button class="nav" onclick="window.location.href='/Dashboard_usuario'">Inicio</button></li>
                 <li><button class="nav">Mis reservas</button></li>
-                <li><button class="nav">Convenio</button></li>
+                <li><button class="nav" onclick="window.location.href='/Convenios'">Convenio</button></li>
                 <li><button class="nav activo">Mi perfil</button></li>
                 
             </ul>

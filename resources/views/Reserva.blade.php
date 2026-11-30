@@ -39,13 +39,15 @@
 
     <main class="contenedor">
 
-        <form class="buscador" action="{{ route('Reserva') }}" method="get">
+        <form class="buscador" action="{{ route('reservas.store') }}" method="POST">
+            @csrf
             <div class="campo-busqueda">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input
                     type="search"
                     name="ubicacion"
                     id="ubicacion"
+                    value="{{ request('ubicacion', request('zona')) }}"
                     placeholder="Buscar parqueadero, dirección o zona"
                     aria-label="Ubicación del parqueadero"
                 >
@@ -56,7 +58,7 @@
                     <i class="fa-regular fa-calendar"></i>
                     Fecha
                 </label>
-                <input type="date" id="fecha" name="fecha">
+                <input type="date" id="fecha" name="fecha" value="{{ request('fecha', request('Fecha')) }}">
             </div>
 
             <div class="campo-filtro">
@@ -64,7 +66,7 @@
                     <i class="fa-regular fa-clock"></i>
                     Hora de llegada
                 </label>
-                <input type="time" id="hora" name="hora">
+                <input type="time" id="hora" name="hora" value="{{ request('hora', request('hora-entrada')) }}">
             </div>
 
             <div class="selector-vehiculo-wrapper">
@@ -85,13 +87,13 @@
                     </span>
                 </button>
 
-                <input type="hidden" id="vehiculo" name="vehiculo" value="Carro">
-                <input type="hidden" id="vehiculo-marca-valor" name="marca" value="Chevrolet">
-                <input type="hidden" id="vehiculo-modelo-valor" name="modelo" value="Onix">
-                <input type="hidden" id="vehiculo-anio-valor" name="anio" value="2024">
-                <input type="hidden" id="vehiculo-placa-valor" name="placa" value="ABC123">
-                <input type="hidden" id="vehiculo-color-valor" name="color" value="Gris">
-                <input type="hidden" id="vehiculo-estado-valor" name="estado_vehiculo" value="">
+                <input type="hidden" id="vehiculo" name="vehiculo" value="{{ request('vehiculo', 'Carro') }}">
+                <input type="hidden" id="vehiculo-marca-valor" name="marca" value="{{ request('marca', 'Chevrolet') }}">
+                <input type="hidden" id="vehiculo-modelo-valor" name="modelo" value="{{ request('modelo', 'Onix') }}">
+                <input type="hidden" id="vehiculo-anio-valor" name="anio" value="{{ request('anio', '2024') }}">
+                <input type="hidden" id="vehiculo-placa-valor" name="placa" value="{{ request('placa', 'ABC123') }}">
+                <input type="hidden" id="vehiculo-color-valor" name="color" value="{{ request('color', 'Gris') }}">
+                <input type="hidden" id="vehiculo-estado-valor" name="estado_vehiculo" value="{{ request('estado_vehiculo') }}">
 
                 <div class="panel-vehiculo" id="panel-vehiculo" hidden>
                     <div class="panel-vehiculo-cabecera">
@@ -215,86 +217,42 @@
                 <div class="ordenar">
                     <label for="orden">Ordenar por</label>
                     <select id="orden" name="orden">
-                        <option value="distancia">Menor distancia</option>
-                        <option value="precio">Menor precio</option>
-                        <option value="disponibilidad">Disponibilidad</option>
+                        <option value="precio" {{ ($ordenActual ?? 'precio') === 'precio' ? 'selected' : '' }}>Menor precio</option>
+                        <option value="disponibilidad" {{ ($ordenActual ?? '') === 'disponibilidad' ? 'selected' : '' }}>Disponibilidad</option>
                     </select>
                 </div>
 
-                <article class="tarjeta-parqueadero seleccionado" data-id="1">
-                    <div class="imagen-parqueadero imagen-uno">
-                        <i class="fa-solid fa-square-parking"></i>
-                    </div>
-                    <div class="datos-parqueadero">
-                        <h2>Paqueadero Don Rafa #1</h2>
-                        <p><i class="fa-solid fa-location-dot"></i> Centro, Bogotá</p>
-                        <strong>$2.500 <span>/ hora</span></strong>
-                        <small><i class="fa-solid fa-circle"></i> 12 espacios disponibles</small>
-                    </div>
-                    <button class="ver-parqueadero" type="button" aria-label="Ver Parqueadero Central">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </article>
-
-                <article class="tarjeta-parqueadero" data-id="2">
-                    <div class="imagen-parqueadero imagen-dos">
-                        <i class="fa-solid fa-square-parking"></i>
-                    </div>
-                    <div class="datos-parqueadero">
-                        <h2>Parqueadero Don Rafa 2</h2>
-                        <p><i class="fa-solid fa-location-dot"></i> Chapinero, Bogotá</p>
-                        <strong>$2.000 <span>/ hora</span></strong>
-                        <small><i class="fa-solid fa-circle"></i> 8 espacios disponibles</small>
-                    </div>
-                    <button class="ver-parqueadero" type="button" aria-label="Ver Parqueadero La 78">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </article>
-
-                <article class="tarjeta-parqueadero" data-id="3">
-                    <div class="imagen-parqueadero imagen-tres">
-                        <i class="fa-solid fa-square-parking"></i>
-                    </div>
-                    <div class="datos-parqueadero">
-                        <h2>Parqueadero Don Rafa #3</h2>
-                        <p><i class="fa-solid fa-location-dot"></i> Zona T, Bogotá</p>
-                        <strong>$2.800 <span>/ hora</span></strong>
-                        <small><i class="fa-solid fa-circle"></i> 15 espacios disponibles</small>
-                    </div>
-                    <button class="ver-parqueadero" type="button" aria-label="Ver Parqueadero Zona T">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </article>
-
-                <article class="tarjeta-parqueadero" data-id="4">
-                    <div class="imagen-parqueadero imagen-cuatro">
-                        <i class="fa-solid fa-square-parking"></i>
-                    </div>
-                    <div class="datos-parqueadero">
-                        <h2>Parking Empresarial</h2>
-                        <p><i class="fa-solid fa-location-dot"></i> Usaquén, Bogotá</p>
-                        <strong>$3.500 <span>/ hora</span></strong>
-                        <small><i class="fa-solid fa-circle"></i> 6 espacios disponibles</small>
-                    </div>
-                    <button class="ver-parqueadero" type="button" aria-label="Ver Parking Empresarial">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </article>
-
-                <article class="tarjeta-parqueadero" data-id="5">
-                    <div class="imagen-parqueadero imagen-cinco">
-                        <i class="fa-solid fa-square-parking"></i>
-                    </div>
-                    <div class="datos-parqueadero">
-                        <h2>Parqueadero Calle 100</h2>
-                        <p><i class="fa-solid fa-location-dot"></i> Calle 100, Bogotá</p>
-                        <strong>$2.200 <span>/ hora</span></strong>
-                        <small><i class="fa-solid fa-circle"></i> 10 espacios disponibles</small>
-                    </div>
-                    <button class="ver-parqueadero" type="button" aria-label="Ver Parqueadero Calle 100">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-                </article>
+                @foreach ($parqueaderos as $idx => $parq)
+                    @php
+                        $cupos = (int) ($parq['espacios_disponibles'] ?? 0);
+                        $tarifa = $parq['tarifa'] ?? null;
+                    @endphp
+                    <article
+                        class="tarjeta-parqueadero {{ $idx === 0 ? 'seleccionado' : '' }}"
+                        data-id="{{ $parq['id'] }}"
+                        data-nombre="{{ $parq['nombre'] }}"
+                        data-zona="{{ $parq['zona'] }}"
+                        data-precio="{{ $tarifa ?? '' }}"
+                        data-cupos="{{ $cupos }}"
+                    >
+                        <div class="imagen-parqueadero imagen-{{ ['uno', 'dos', 'tres', 'cuatro', 'cinco'][$idx % 5] }}">
+                            <i class="fa-solid fa-square-parking"></i>
+                        </div>
+                        <div class="datos-parqueadero">
+                            <h2>{{ $parq['nombre'] }}</h2>
+                            <p><i class="fa-solid fa-location-dot"></i> {{ $parq['zona'] }}</p>
+                            @if (!is_null($tarifa))
+                                <strong>${{ number_format((int) $tarifa, 0, ',', '.') }} <span>/ hora</span></strong>
+                            @else
+                                <strong>Tarifa por confirmar</strong>
+                            @endif
+                            <small><i class="fa-solid fa-circle"></i> {{ $cupos }} {{ $cupos === 1 ? 'espacio disponible' : 'espacios disponibles' }}</small>
+                        </div>
+                        <button class="ver-parqueadero" type="button" aria-label="Ver {{ $parq['nombre'] }}">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </article>
+                @endforeach
             </aside>
 
             <section class="mapa" aria-label="Mapa de parqueaderos">

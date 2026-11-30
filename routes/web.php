@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DasboardController;
 use App\Http\Controllers\ReservaController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,9 +28,15 @@ Route::view('/Convenios', 'Convenios')->name('Convenios');
 Route::view('/Admin_PQRS', 'Admin_PQRS')->name('Admin_PQRS');
 
 // Controlador de reservas
-Route::get('/reservas', [ReservaController::class, 'index'])->name('reservas.index');
-Route::post('/reservas', [ReservaController::class, 'store'])->name('reservas.store');
-Route::get('/reserva/crear', [ReservaController::class, 'create'])->name('reservas.create');
+Route::get('/Reserva', [ReservaController::class, 'index'])->name('Reserva');
+Route::get('/Reservas', [ReservaController::class, 'index'])->name('reservas.index');
+Route::post('/Reservas', [ReservaController::class, 'store'])->name('reservas.store');
+Route::get('/Reserva/crear', [ReservaController::class, 'create'])->name('reservas.create');
+
+//Index dashboard  usuario
+Route::get('/Dashboard_usuario', [DasboardController::class, 'index'])
+->middleware('auth')
+->name('Dashboard_usuario');
 
 // Panel administrativo
 Route::view('/Administrador', 'Administrador')->name('Administrador');

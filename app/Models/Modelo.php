@@ -12,7 +12,7 @@ class Modelo extends Model
 
     protected $fillable = [
         'marca',
-        'linea',
+        'modelo',
         'anio'
     ];
 
