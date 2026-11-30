@@ -61,29 +61,30 @@
                     Completa tus datos para comenzar a utilizar Parking-now.
                 </p>
 
-                <form id="formularioRegistro">
+                <form method="POST" action="{{ route('register.store') }}">
+                    @csrf
 
                     <div class="fila-campo">
                         <div class="campo">
                             <label for="nombre">Nombre</label>
-                            <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required>
+                            <input type="text" id="nombre" name="primer_nombre" placeholder="Ingresa tu nombre" required>
                         </div>
 
                         <div class="campo">
                             <label for="nombre2">Segundo nombre</label>
-                            <input type="text" id="nombre2" name="nombre2" placeholder="Segundo nombre" required>
+                            <input type="text" id="nombre2" name="segundo_nombre" placeholder="Segundo nombre" required>
                         </div>
                     </div>
 
                     <div class="fila-campo">
                         <div class="campo">
                             <label for="apellido">Apellido</label>
-                            <input type="text" id="apellido" name="apellido" placeholder="Ingresa tu apellido" required>
+                            <input type="text" id="apellido" name="primer_apellido" placeholder="Ingresa tu apellido" required>
                         </div>
 
                         <div class="campo">
                             <label for="apellido2">Segundo apellido</label>
-                            <input type="text" id="apellido2" name="apellido2" placeholder="Segundo apellido" required>
+                            <input type="text" id="apellido2" name="segundo_apellido" placeholder="Segundo apellido" required>
                         </div>
                     </div>
 
@@ -100,7 +101,7 @@
 
                         <div class="campo">
                             <label for="numero-documento">Número de documento:</label>
-                            <input type="text" id="numero-documento" name="numero_documento" placeholder="Ej. 12345678" required>
+                            <input type="text" id="numero-documento" name="no_documento" placeholder="Ej. 12345678" required>
                         </div>
                     </div>
 
@@ -114,10 +115,10 @@
                             <label for="genero">Género</label>
                             <select name="genero" id="genero">
                                 <option value="">Seleccione una opción</option>
-                                <option value="masculino">Masculino</option>
-                                <option value="femenino">Femenino</option>
-                                <option value="otro">Otro</option>
-                                <option value="prefiero no decirlo">Prefiero no decirlo</option>
+                                <option value="1">Masculino</option>
+                                <option value="2">Femenino</option>
+                                <option value="3">Otro</option>
+                                <option value="4">Prefiero no decirlo</option>
                             </select>
                             <input type="text" name="genero_otro" id="genero_otro" placeholder="Ingrese su Género" style="display: none;">
                         </div>
@@ -126,16 +127,16 @@
                     <div class="fila-campo fila-correo-rol">
                         <div class="campo campo-correo">
                             <label for="correo">Correo electrónico</label>
-                            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                            <input type="email" id="correo" name="correo_electronico" placeholder="ejemplo@correo.com" required>
                         </div>
 
                         <div class="campo campo-rol">
                             <label for="rol">Rol</label>
-                            <select name="rol" id="rol" required>
+                            <select name="id_rol" id="rol" required>
                                 <option value="">Seleccione un rol</option>
-                                <option value="cliente">Cliente</option>
-                                <option value="administrador">Administrador</option>
-                                <option value="Cajero-conductor">Cajero Conductor</option>
+                                <option value="1">Cliente</option>
+                                <option value="2">Administrador</option>
+                                <option value="3">Cajero Conductor</option>
                             </select>
                         </div>
                     </div>
@@ -144,7 +145,7 @@
                         <label for="contraseña">Contraseña</label>
                         <div class="campo-contraseña">
                             <i class="fa-sharp fa-solid fa-lock"></i>
-                            <input type="password" id="contraseña" name="contraseña" placeholder="Crea una contraseña" required>
+                            <input type="password" id="contraseña" name="contrasena" placeholder="Crea una contraseña" required>
                             <i class="fa-solid fa-eye" id="ojoContrasena"></i>
                         </div>
                     </div>

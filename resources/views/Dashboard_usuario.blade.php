@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,10 +34,16 @@
                 </div>
             </div>
             <div class="perfil">
-                <div class="avatar-initials">CM</div>
+                @php
+                    $user = Auth::user();
+                    $inicialNombre = mb_substr(trim($usuario->primer_nombre ?? ''), 0, 1);
+                    $inicialApellido = mb_substr(trim($usuario->primer_apellido ?? ''), 0, 1);
+                    $iniciales = mb_strtoupper($inicialNombre . $inicialApellido);
+                @endphp
+                <div class="avatar-initials">{{ $iniciales ?: 'US' }}</div>
                 <div class="texto-perfil">
-                    <span class="nombre">Cristian Moreno</span>
-                    <span class="rol">Cliente </span>                    
+                    <span class="nombre">{{ trim(($usuario?->primer_nombre ?? ''). ' ' . ($usuario?->primer_apellido ?? '')) }}</span>
+                    <span class="rol">{{$usuario?->rol?->rol ?? ''}} </span>                    
                 </div>
                 <i class="fa-solid fa-chevron-down"></i>
                 <div class="panel-sesion oculto">
@@ -45,7 +52,12 @@
                             <a href="{{ route('Perfil-usuario') }}" class="perfil-texto"><p>Mi cuenta <i class="fa-solid fa-circle-user"></i></p></a>
                         </li>
                         <li class="perfil-button">
-                            <a href="{{ route('logout') }}" class="perfil-texto"><p>Cerrar Sesion <i class="fa-solid fa-arrow-right-from-bracket"></i></p></a>
+                            <form action="{{ route('logout') }}" method="POST" class="form-logout">
+                                @csrf
+                                <button type="submit" class="perfil-texto">
+                                    <p>Cerrar Sesion <i class="fa-solid fa-arrow-right-from-bracket"></i></p>
+                                </button>
+                            </form>
                         </li>
                     </ul>
                 </div>
@@ -57,11 +69,11 @@
             <ul>
                 <li><button class="nav activo">Inicio</button></li>
                 <li><button class="nav">Mis reservas</button></li>
-                <li><button class="nav">Convenio</button></li>
-                <li><button class="nav" onclick="window.location.href='/Perfil-usuario.html'">Mi perfil</button></li>
+                <li><button class="nav" onclick="window.location.href='/Convenios'">Convenio</button></li>
+                <li><button class="nav" onclick="window.location.href='/Perfil-usuario'">Mi perfil</button></li>
             </ul>
             <div class="sidebar-footer">
-                <img src="{{ asset() }}" alt="" class="ciudad">
+                <img src="{{ asset('ciudad_sidebar.png') }}" alt="" class="ciudad">
                 <p class="text-footer">Tu parqueadero ideal,</p>
                 <p style="color: #00CFE8;" class="text-footer">siempre cerca</p>
             </div>
@@ -73,26 +85,37 @@
                     <h2>¿Dónde quieres parquear hoy?</h2>
                 </div>
                 <div class="search"> 
-                    <form>
+                    <form action="{{ route('Reserva')}}" method="GET">
+                        
                         <h3><i class="fa-solid fa-magnifying-glass"></i> Buscar Parqueadero</h3>
                         <div class="filtros">
                             <div class="arriba">
                                 <div class="input-group">
                                 <i class="fa-solid fa-location-dot icon-left"></i>
                                 <label for="zona">Ubicación</label>
-                                <select name="" id="zona" required>
-                                    <option value="" disabled selected>Selecciona una Zona</option>
-                                    <option value="Chapinero">Chapinero</option>
-                                    <option value="Suba">Suba</option>
+                                <select name="zona" id="zona" required>
+                                        <option value="" disabled selected>Selecciona una Zona</option>
+                                        <option value="Chapinero">Chapinero</option>
+                                        <option value="Suba">Suba</option>
+
                                 </select>
                                 </div>
                                 <div class="input-group">
                                     <i class="fa-solid fa-square-parking"></i>
                                     <label for="parqueadero">Parqueadero</label>
-                                    <select name="" id="parqueadero" required>
-                                        <option value="" disabled selected>Selecciona un Parqueadero</option>
-                                        <option value="">Parqueadero Don Rafa</option>
-                                        <option value="">Parqueadero Don Rafa 2</option>
+                                    <select name="parqueadero" id="parqueadero" required>
+                                        <option value="">Selecciona un Parqueadero</option>
+                                        @foreach ($parqueaderosDisponibles as $parqueadero)
+                                            <option
+                                                value="{{ $parqueadero->id_parqueadero ?? $parqueadero->id ?? $parqueadero->nombre }}"
+                                                data-nombre="{{ $parqueadero->nombre }}"
+                                                data-capacidad="{{ $parqueadero->cupos_reales }}"
+                                                data-zona="{{ $parqueadero->zona ?? '' }}"
+                                                data-tarifa="{{ $parqueadero->tarifa ?? '' }}"
+                                            >
+                                                {{ $parqueadero->nombre }} ({{ $parqueadero->capacidad }} cupos)
+                                            </option>
+                                        @endforeach
                                     </select>
                                 </div>
                                 <div class="input-group">
@@ -101,6 +124,18 @@
                                     <select name="" id="Vehiculo" required>
                                         <option value="" disabled selected> Selecciona un Vehículo</option>
                                         <option value="agregar">+ Agregar Vehiculo</option>
+                                        @foreach ($vehiculos as $item)
+                                        <option
+                                            value="{{ $item->placa }}"
+                                            data-tipo="{{ $item->modelo?->tipo_vehiculo ?? $item->tipo ?? '' }}"
+                                            data-marca="{{ $item->modelo?->marca ?? '' }}"
+                                            data-modelo="{{ $item->modelo?->modelo ?? '' }}"
+                                            data-anio="{{ $item->modelo?->anio ?? '' }}"
+                                            data-color="{{ $item->color ?? ''}}"
+                                        >
+                                            {{ $item->placa}} - {{trim(($item->modelo?->marca ?? '') . ' ' . ($vehiculo->modelo?->modelo ?? '')) }}
+                                        </option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -132,79 +167,113 @@
                         <div class="map">
                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1645.3724594231649!2d-74.06339388856814!3d4.652049657432905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9a45d66a83a7%3A0x1f94d872e1550245!2sAgencia%20P%C3%BAblica%20de%20Empleo%20SENA%20Bogot%C3%A1!5e0!3m2!1ses!2sco!4v1790037814592!5m2!1ses!2sco" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" ></iframe>
                         </div>
-                        <div class="parking-lot">
-                            <ul>
-                                <li class="lot">
-                                    <h5>Parqueadero calle 68</h5> 
-                                    <p>5 cupos disponibles</p> 
-                                    <p>1.2 Km</p>
-                                </li>
-                                <li class="lot">
-                                    <h5>Parqueadero Chapinero</h5> 
-                                    <p>5 cupos disponibles</p> 
-                                    <p>1.2 Km</p>
-                                </li>
-                                <li class="lot">
-                                    <h5>Parqueadero Rafa</h5> 
-                                    <p>5 cupos disponibles</p>
-                                    <p>1.2 Km</p>
-                                    <!-- Info extra -->
-                                    <div class="lot-info-extra">
-                                        <p><i class="fa-solid fa-dollar-sign"></i> Tarifa: $4.000 hora</p>
-                                        <p><i class="fa-solid fa-clock"></i> Horario 6:00 a.m - 10:00 p.m</p>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
+                       <div class="parking-lot">
+    <ul>
+        @forelse ($parqueaderosDisponibles->take(3) as $parqueadero)
+            <li
+                class="lot lot-clickable"
+                style="cursor: pointer;"
+                data-id="{{ $parqueadero->id_parqueadero }}"
+                data-nombre="{{ $parqueadero->nombre }}"
+                data-capacidad="{{ $parqueadero->cupos_reales }}"
+                data-tarifa="{{ $parqueadero->tarifa ?? '' }}"
+                data-horario="{{ $parqueadero->horario ?? '' }}"
+            >
+                <h5>{{ $parqueadero->nombre }}</h5>
+                <p>{{ $parqueadero->cupos_reales }} cupos disponibles</p>
+                @if (!empty($parqueadero->distancia))
+                    <p>{{ $parqueadero->distancia }}</p>
+                @endif
+
+                <div class="lot-info-extra">
+                    @if (!empty($parqueadero->tarifa))
+                        <p><i class="fa-solid fa-dollar-sign"></i> Tarifa: {{ $parqueadero->tarifa }}</p>
+                    @endif
+                    @if (!empty($parqueadero->horario))
+                        <p><i class="fa-solid fa-clock"></i> Horario {{ $parqueadero->horario }}</p>
+                    @endif
+                </div>
+            </li>
+        @empty
+            <li class="lot">
+                <h5>Sin cupos disponibles</h5>
+                <p>No hay parqueaderos con bahías libres en este momento.</p>
+            </li>
+        @endforelse
+    </ul>
+</div>
                     </div>
                 </div>
             </div>
             <aside class="side-derecho">
-                <div class="reserva-activa">
-    <h3><i class="fa-solid fa-file-invoice"></i> Reserva activa</h3>
-                    <div class="estado-reserva">
-                        <i class="fa-solid fa-car"></i>
-                        <span class="badge-confirmada">Confirmada</span>
-                    </div>
-                
-                    <div class="dato-reserva">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <p class="dato-label">Parqueadero</p>
-                            <p class="dato-valor">Parqueadero Calle 68</p>
-                        </div>
-                    </div>
-                
-                    <div class="dato-reserva">
-                        <i class="fa-solid fa-id-card"></i>
-                        <div>
-                            <p class="dato-label">Placa</p>
-                            <p class="dato-valor">ABC123</p>
-                        </div>
-                    </div>
-                
-                    <div class="dato-reserva">
-                        <i class="fa-solid fa-clock"></i>
-                        <div>
-                            <p class="dato-label">Entrada</p>
-                            <p class="dato-valor">3:00 p.m.</p>
-                        </div>
-                    </div>
-                
-                    <div class="dato-reserva">
-                        <i class="fa-solid fa-clock"></i>
-                        <div>
-                            <p class="dato-label">Salida</p>
-                            <p class="dato-valor">5:00 p.m.</p>
-                        </div>
-                    </div>
-                
-                    <div class="botones-reserva">
-                        <button class="btn-detalles">Ver detalles</button>
-                        <button class="btn-cancelar">Cancelar reserva</button>
-                    </div>
+    @if ($reservaActiva)
+        <div
+            class="reserva-activa"
+            data-id="{{ $reservaActiva->id_reserva }}"
+            data-estado="{{ is_null($reservaActiva->id_ingreso_salida) ? 'Activa' : 'Finalizada' }}"
+            data-bahia="{{ $reservaActiva->id_bahia }}"
+            data-fecha-reserva="{{ $reservaActiva->fecha_reserva }}"
+        >
+            <h3><i class="fa-solid fa-file-invoice"></i> Reserva activa</h3>
+            <div class="estado-reserva">
+                <i class="fa-solid fa-car"></i>
+                <span class="badge-confirmada">
+                    {{ is_null($reservaActiva->id_ingreso_salida) ? 'Activa' : 'Finalizada' }}
+                </span>
+            </div>
+
+            <div class="dato-reserva">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <p class="dato-label">Parqueadero</p>
+                    <p class="dato-valor">
+                        {{ $reservaActiva->bahia->parqueadero->nombre
+                            ?? $reservaActiva->parqueadero->nombre
+                            ?? 'Parqueadero' }}
+                    </p>
                 </div>
-            </aside>
+            </div>
+
+            <div class="dato-reserva">
+                <i class="fa-solid fa-id-card"></i>
+                <div>
+                    <p class="dato-label">Placa</p>
+                    <p class="dato-valor">
+                        {{ $reservaActiva->placa ?? ($reservaActiva->vehiculo->placa ?? '—') }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="dato-reserva">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <p class="dato-label">Entrada</p>
+                    <p class="dato-valor">
+                        {{ $reservaActiva->fecha_ingreso ?? '' }}
+                        {{ $reservaActiva->hora_ingreso ?? '—' }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="dato-reserva">
+                <i class="fa-solid fa-hashtag"></i>
+                <div>
+                    <p class="dato-label">Bahía</p>
+                    <p class="dato-valor">id_bahia - {{ $reservaActiva->id_bahia ?? '—' }}</p>
+                </div>
+            </div>
+
+            <div class="botones-reserva">
+                <button type="button" class="btn-detalles">Ver detalles</button>
+                <button type="button" class="btn-cancelar">Cancelar reserva</button>
+            </div>
+        </div>
+    @else
+        <p class="sin-reserva-activa" style="color: #888; text-align: center;">
+            No tienes reservas activas en este momento.
+        </p>
+    @endif
+</aside>
         </main>
     </div>
         <div class="modal-overlay oculto" id="modalVehiculo">

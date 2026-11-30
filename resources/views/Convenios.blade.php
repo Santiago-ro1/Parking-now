@@ -55,10 +55,10 @@
     <div class="mid">
         <aside class="sidebar">
             <ul>
-                <li><button class="nav" onclick="window.location.href='Dashboard_usuario.html'">Inicio</button></li>
+                <li><button class="nav" onclick="window.location.href='Dashboard_usuario'">Inicio</button></li>
                 <li><button class="nav">Mis reservas</button></li>
-                <li><button class="nav activo">Convenio</button></li>
-                <li><button class="nav" onclick="window.location.href='/Perfil-usuario.html'">Mi perfil</button></li>
+                <li><button class="nav activo" onclick="window.location.href='/Convenios'">Convenio</button></li>
+                <li><button class="nav" onclick="window.location.href='/Perfil-usuario'">Mi perfil</button></li>
             </ul>
             <div class="sidebar-footer">
                 <img src="images/Sidebarsinfondo.png" alt="" class="ciudad">

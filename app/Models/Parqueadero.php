@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Bahia;
 
 class Parqueadero extends Model
 {
@@ -24,7 +26,14 @@ class Parqueadero extends Model
     {
         return $this->belongsTo(Direccion::class, 'id_direccion', 'id_direccion');
     }
-    public function Bahia(){
-        return $this->hasMany(Bahia::class);
-    }
+    public function bahias()
+{
+    return $this->hasMany(Bahia::class, 'id_parqueadero', 'id_parqueadero');
+}
+
+public function bahiasDisponibles()
+{
+    // Ajusta 'estado' y 'disponible' según los valores reales en tu BD
+    return $this->bahias()->where('estado', 'disponible');
+}
 }
