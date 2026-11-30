@@ -30,7 +30,7 @@
                     <span>Dashboard</span>
                 </a>
 
-                <a href="{{ route('Admin_Parqueadero') }}" class="manu-activo">
+                <a href="{{ route('Admin_Parqueadero') }}" class="menu-activo">
                     <i class="fa-solid fa-car"></i>
                     <span>Parqueadero</span>
                     <i class="fa-solid fa-chevron-right flecha"></i>
@@ -61,22 +61,22 @@
                     <span>Usuarios</span>
                 </a>
 
-                <a href="#">
+                <a href="{{ route('Admin_Reportes') }}">
                     <i class="fa-solid fa-chart-column"></i>
                     <span>Reportes</span>
                 </a>
 
-                <a href="#">
+                <a href="{{ route('Admin_PQRS') }}">
                     <i class="fa-regular fa-messages"></i>
                     <span>PQRS y Reseñas</span>
                 </a>
 
-                <a href="#">
+                <a href="{{ route('Admin_Convenios') }}">
                     <i class="fa-solid fa-handshake"></i>
                     <span>Convenios</span>
                 </a>
 
-                <a href="#">
+                <a href="{{ route('Admin_Config') }}">
                     <i class="fa-solid fa-gear"></i>
                     <span>Configuración</span>
                 </a>

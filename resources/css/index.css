@@ -745,6 +745,218 @@ input {
     margin-left: 5px;
 }
 
+/* Botón Ver detalles dentro de las tarjetas de tarifas */
+.btn-ver-detalles {
+    background: transparent;
+    border: none;
+    color: #008db5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+.btn-ver-detalles:hover {
+    background: #e3f7fc;
+    color: #0d2947;
+}
+
+.btn-ver-detalles i {
+    transition: transform 0.25s ease;
+}
+
+.btn-ver-detalles:hover i {
+    transform: translateX(4px);
+}
+
+/* Modal llamativo de tarifas */
+.modal-tarifas-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 28, 50, 0.62);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-tarifas-overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-tarifas {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border: 2px solid #27b6d8;
+    border-radius: 24px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(13, 41, 71, 0.28);
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.28s ease;
+}
+
+.modal-tarifas-overlay.activo .modal-tarifas {
+    transform: translateY(0) scale(1);
+}
+
+.cerrar-modal-tarifa {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #eefaff;
+    color: #0d2947;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s ease;
+}
+
+.cerrar-modal-tarifa:hover {
+    background: #27b6d8;
+    color: #ffffff;
+}
+
+.modal-tarifa-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-right: 32px;
+}
+
+.modal-tarifa-icono {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #27b6d8 0%, #008db5 100%);
+    color: #ffffff;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-tarifa-etiqueta {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #008db5;
+    background: #e3f7fc;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+}
+
+.modal-tarifa-encabezado h3 {
+    font-size: 22px;
+    color: #0d2947;
+    line-height: 1.2;
+}
+
+.modal-tarifa-descripcion {
+    font-size: 14px;
+    color: #526579;
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+.modal-tarifa-resaltado {
+    background: #f4faff;
+    border-left: 4px solid #27b6d8;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0d2947;
+    margin-bottom: 18px;
+}
+
+.modal-tarifa-beneficios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.modal-tarifa-beneficios li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #0d2947;
+    line-height: 1.45;
+}
+
+.modal-tarifa-beneficios i {
+    color: #27b6d8;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.modal-tarifa-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-modal-secundario {
+    background: #ffffff;
+    border: 1px solid #d6e4ee;
+    color: #526579;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-modal-secundario:hover {
+    background: #f4faff;
+    color: #0d2947;
+}
+
+.btn-modal-primario {
+    background: #27b6d8;
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.25s ease;
+}
+
+.btn-modal-primario:hover {
+    background: #008db5;
+    transform: translateY(-2px);
+}
+
 
 
 /* =========================

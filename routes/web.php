@@ -11,11 +11,11 @@ Route::view('/Index', 'Index')->name('Index');
 // Autenticación y cuenta de usuario
 Route::get('/Login-usuario', [AuthController::class, 'showRegister'])->name('register.show');
 Route::post('/Login-usuario', [AuthController::class, 'register'])->name('register.store');
-
 Route::get('/Inicio_sesion', [AuthController::class, 'showLogin'])->name('Inicio_sesion');
 Route::post('/Inicio_sesion', [AuthController::class, 'login'])->name('login.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+//Usuario
 Route::view('/Perfil-usuario', 'Perfil-usuario')->name('Perfil-usuario');
 Route::view('/Dashboard_usuario', 'Dashboard_usuario')->name('Dashboard_usuario');
 Route::view('/cambiar_contraseña', 'cambiar_contraseña')->name('cambiar_contraseña');
@@ -24,7 +24,7 @@ Route::view('/recuperar_contraseña', 'recuperar_contraseña')->name('recuperar_
 // Reservas, convenios y PQRS (vistas usuario)
 Route::view('/Reserva', 'Reserva')->name('Reserva');
 Route::view('/Convenios', 'Convenios')->name('Convenios');
-Route::view('/PQRS', 'PQRS')->name('PQRS');
+Route::view('/Admin_PQRS', 'Admin_PQRS')->name('Admin_PQRS');
 
 // Controlador de reservas
 Route::get('/reservas', [ReservaController::class, 'index'])->name('reservas.index');
@@ -41,3 +41,5 @@ Route::view('/Admin_Reservas', 'Admin_Reservas')->name('Admin_Reservas');
 Route::view('/Admin_usuarios', 'Admin_usuarios')->name('Admin_usuarios');
 Route::view('/Admin_Convenios', 'Admin_Convenios')->name('Admin_Convenios');
 Route::view('/Admin_PQRS', 'Admin_PQRS')->name('Admin_PQRS');
+Route::view('/Admin_Reportes','Admin_Reportes')->name('Admin_Reportes');
+Route::view('/Admin_Config','Admin_Config')->name('Admin_Config');

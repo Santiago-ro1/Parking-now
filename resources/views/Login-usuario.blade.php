@@ -135,7 +135,6 @@
                                 <option value="">Seleccione un rol</option>
                                 <option value="cliente">Cliente</option>
                                 <option value="administrador">Administrador</option>
-                                <option value="Cajero-conductor">Cajero Conductor</option>
                             </select>
                         </div>
                     </div>

@@ -1,0 +1,482 @@
+.modulo-reportes {
+    --pn-navy: #0f294a;
+    --pn-primary: #27b6d8;
+    --pn-primary-hover: #27b6d8;
+    --pn-primary-soft: #eff6ff;
+    --pn-primary-mid: #dbeafe;
+    --pn-surface: #ffffff;
+    --pn-text: #1e293b;
+    --pn-muted: #64748b;
+    --pn-border: #cbd5e1;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--pn-text);
+}
+
+.modulo-reportes *,
+.modulo-reportes *::before,
+.modulo-reportes *::after {
+    box-sizing: border-box;
+}
+
+.modulo-reportes .reportes-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.modulo-reportes .reportes-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+/* Botones */
+.modulo-reportes .btn-primario,
+.modulo-reportes .btn-secundario,
+.modulo-reportes .btn-ghost,
+.modulo-reportes .btn-ver-detalle {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: all 0.2s ease;
+}
+
+.modulo-reportes .btn-primario,
+.modulo-reportes .btn-secundario,
+.modulo-reportes .btn-ghost {
+    font-size: 0.84rem;
+    padding: 0.55rem 1rem;
+}
+
+.modulo-reportes .btn-primario {
+    background-color: var(--pn-primary);
+    color: #ffffff;
+    border: 1px solid var(--pn-primary);
+}
+
+.modulo-reportes .btn-primario:hover {
+    background-color: var(--pn-primary-hover);
+}
+
+.modulo-reportes .btn-secundario {
+    background-color: var(--pn-primary-soft);
+    color: var(--pn-primary);
+    border: 1px solid var(--pn-primary-mid);
+}
+
+.modulo-reportes .btn-secundario:hover {
+    background-color: var(--pn-primary-mid);
+}
+
+.modulo-reportes .btn-ghost {
+    background-color: #ffffff;
+    color: var(--pn-muted);
+    border: 1px solid var(--pn-border);
+}
+
+.modulo-reportes .btn-ghost:hover {
+    color: var(--pn-text);
+    background-color: #f8fafc;
+}
+
+.modulo-reportes .btn-ver-detalle {
+    font-size: 0.76rem;
+    padding: 0.32rem 0.7rem;
+    background-color: var(--pn-primary-soft);
+    color: var(--pn-primary);
+    border: 1px solid var(--pn-primary-mid);
+}
+
+.modulo-reportes .btn-ver-detalle:hover {
+    background-color: var(--pn-primary);
+    color: #ffffff;
+}
+
+/* Pestañas */
+.modulo-reportes .reportes-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.modulo-reportes .tab-btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--pn-primary-mid);
+    background-color: var(--pn-surface);
+    color: var(--pn-navy);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modulo-reportes .tab-btn:hover {
+    background-color: var(--pn-primary-soft);
+}
+
+.modulo-reportes .tab-btn.activa {
+    background-color: var(--pn-primary);
+    border-color: var(--pn-primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Tarjetas */
+.modulo-reportes .filtros-card,
+.modulo-reportes .kpi-card,
+.modulo-reportes .grafico-card,
+.modulo-reportes .tabla-card {
+    background-color: var(--pn-surface);
+    border: 1px solid var(--pn-primary-mid);
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(15, 41, 74, 0.04);
+}
+
+.modulo-reportes .filtros-card,
+.modulo-reportes .grafico-card,
+.modulo-reportes .tabla-card {
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 1.3rem;
+}
+
+/* Filtros */
+.modulo-reportes .filtros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.95rem;
+    align-items: end;
+}
+
+.modulo-reportes .campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.modulo-reportes .campo-grupo label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--pn-navy);
+}
+
+.modulo-reportes .campo-grupo input,
+.modulo-reportes .campo-grupo select,
+.modulo-reportes .orden-grupo select {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.84rem;
+    color: var(--pn-text);
+    background-color: #ffffff;
+    border: 1px solid var(--pn-border);
+    border-radius: 8px;
+    padding: 0.52rem 0.72rem;
+}
+
+.modulo-reportes .campo-grupo input:focus,
+.modulo-reportes .campo-grupo select:focus,
+.modulo-reportes .orden-grupo select:focus {
+    outline: none;
+    border-color: var(--pn-primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.modulo-reportes .filtros-botones {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* KPIs */
+.modulo-reportes .kpis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+}
+
+.modulo-reportes .kpi-card {
+    padding: 1.1rem 1.25rem;
+    border-top: 4px solid var(--pn-primary);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.modulo-reportes .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modulo-reportes .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--pn-muted);
+}
+
+.modulo-reportes .kpi-pill {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.14rem 0.55rem;
+    border-radius: 999px;
+}
+
+.modulo-reportes .kpi-pill.positivo {
+    background-color: #dbeafe;
+    color: var(--pn-primary-hover);
+}
+
+.modulo-reportes .kpi-pill.neutro {
+    background-color: #f1f5f9;
+    color: var(--pn-navy);
+}
+
+.modulo-reportes .kpi-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pn-navy);
+}
+
+.modulo-reportes .kpi-meta {
+    font-size: 0.76rem;
+    color: var(--pn-muted);
+}
+
+/* Gráficos */
+.modulo-reportes .graficos-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.3rem;
+}
+
+.modulo-reportes .card-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.modulo-reportes .card-cabecera h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--pn-navy);
+}
+
+.modulo-reportes .card-cabecera p {
+    margin: 0.2rem 0 0;
+    font-size: 0.78rem;
+    color: var(--pn-muted);
+}
+
+.modulo-reportes .canvas-contenedor {
+    position: relative;
+    height: 255px;
+    width: 100%;
+}
+
+.modulo-reportes .orden-grupo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--pn-muted);
+}
+
+/* Tabla */
+.modulo-reportes .tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.modulo-reportes .tabla-reportes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+
+.modulo-reportes .tabla-reportes th,
+.modulo-reportes .tabla-reportes td {
+    padding: 0.75rem 0.8rem;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.modulo-reportes .tabla-reportes th {
+    background-color: var(--pn-primary-soft);
+    color: var(--pn-navy);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-align: left;
+}
+
+.modulo-reportes .tabla-reportes th.col-derecha,
+.modulo-reportes .tabla-reportes td.col-derecha {
+    text-align: right;
+}
+
+.modulo-reportes .tabla-reportes th.col-centro,
+.modulo-reportes .tabla-reportes td.col-centro {
+    text-align: center;
+}
+
+.modulo-reportes .tabla-reportes tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.modulo-reportes .codigo {
+    font-weight: 600;
+    color: var(--pn-primary);
+}
+
+.modulo-reportes .monto {
+    font-weight: 600;
+    color: var(--pn-navy);
+}
+
+.modulo-reportes .etiqueta {
+    display: inline-block;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 500;
+}
+
+.modulo-reportes .etiqueta-azul {
+    background-color: var(--pn-primary-soft);
+    color: var(--pn-primary);
+    border: 1px solid var(--pn-primary-mid);
+}
+
+.modulo-reportes .estado {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.modulo-reportes .estado-ok {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.modulo-reportes .estado-proceso {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.modulo-reportes .estado-pendiente {
+    background-color: #e0f2fe;
+    color: #27b6d8;
+}
+
+.modulo-reportes .estado-vacio {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--pn-muted);
+}
+
+/* Modal */
+.modulo-reportes .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 41, 74, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+.modulo-reportes .modal-backdrop[hidden] {
+    display: none;
+}
+
+.modulo-reportes .modal-caja {
+    background-color: #ffffff;
+    border-radius: 14px;
+    max-width: 480px;
+    width: 100%;
+    border: 1px solid var(--pn-primary-mid);
+    box-shadow: 0 20px 40px rgba(15, 41, 74, 0.25);
+    overflow: hidden;
+}
+
+.modulo-reportes .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    background-color: var(--pn-primary-soft);
+    border-bottom: 1px solid var(--pn-primary-mid);
+}
+
+.modulo-reportes .modal-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--pn-navy);
+}
+
+.modulo-reportes .modal-cerrar {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--pn-muted);
+}
+
+.modulo-reportes .modal-body {
+    padding: 1.25rem;
+    font-size: 0.88rem;
+}
+
+.modulo-reportes .modal-body p {
+    margin: 0 0 0.55rem;
+}
+
+.modulo-reportes .modal-footer {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 960px) {
+    .modulo-reportes .graficos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .barra-lateral,
+    .encabezado-dashboard,
+    .modulo-reportes .reportes-acciones,
+    .modulo-reportes .reportes-tabs,
+    .modulo-reportes .filtros-card,
+    .modulo-reportes .orden-grupo,
+    .modulo-reportes .col-centro,
+    .modulo-reportes .modal-backdrop {
+        display: none !important;
+    }
+
+    .contenido-dashboard {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}

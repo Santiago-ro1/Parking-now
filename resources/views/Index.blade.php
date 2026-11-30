@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="{{ asset('images/LOGO1.1.png') }}" type="image/x-icon">
-    @vite(['resources/css/index.css'])
+    @vite(['resources/css/index.css','resources/js/index.js'])
 </head>
 
 <body>
@@ -381,10 +381,10 @@
                     utilizado en el parqueadero.
                 </p>
 
-                <a href="#">
+                <button type="button" class="btn-ver-detalles" data-modal="minuto" data-url="{{ route('Reserva') }}">
                     Ver detalles
                     <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                </button>
 
             </article>
 
@@ -404,10 +404,10 @@
                     y organiza mejor tu tiempo.
                 </p>
 
-                <a href="#">
+                <button type="button" class="btn-ver-detalles" data-modal="reserva" data-url="{{ route('Reserva') }}">
                     Ver detalles
                     <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                </button>
 
             </article>
 
@@ -427,10 +427,12 @@
                     disponibles mediante convenios.
                 </p>
 
-                <a href="#">
+                <button type="button" class="btn-ver-detalles" data-modal="convenios" data-url="{{ route('register.show') }}">
                     Ver detalles
                     <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                </button>
+
+        
 
             </article>
 
@@ -453,7 +455,7 @@
 
         </div>
 
-        <a href="#">
+        <a href="{{ route('Reserva') }}">
             Buscar parqueadero
             <i class="fa-solid fa-arrow-right"></i>
         </a>
@@ -548,6 +550,39 @@
         </div>
 
     </footer>
+    
+    <!-- Modal llamativo de detalles de tarifas -->
+<div class="modal-tarifas-overlay" id="modalTarifas" aria-hidden="true">
+    <div class="modal-tarifas" role="dialog" aria-modal="true" aria-labelledby="modalTarifaTitulo">
+        <button type="button" class="cerrar-modal-tarifa" id="cerrarModalTarifa" aria-label="Cerrar ventana">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-tarifa-encabezado">
+            <div class="modal-tarifa-icono" id="modalTarifaIcono">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+                <span class="modal-tarifa-etiqueta" id="modalTarifaEtiqueta">MODALIDAD</span>
+                <h3 id="modalTarifaTitulo">Por minuto</h3>
+            </div>
+        </div>
+
+        <p class="modal-tarifa-descripcion" id="modalTarifaDescripcion"></p>
+
+        <div class="modal-tarifa-resaltado" id="modalTarifaResaltado"></div>
+
+        <ul class="modal-tarifa-beneficios" id="modalTarifaBeneficios"></ul>
+
+        <div class="modal-tarifa-acciones">
+            <button type="button" class="btn-modal-secundario" id="btnCerrarSecundario">Seguir explorando</button>
+            <a href="#" class="btn-modal-primario" id="btnAccionModal">
+                Ir a reservar
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
 
 </body>
 
