@@ -61,6 +61,17 @@
                     Completa tus datos para comenzar a utilizar Parking-now.
                 </p>
 
+                
+                @if ($errors->any())
+                    <div style="background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px;margin-bottom:14px;">
+                        <ul style="margin:0;padding-left:18px;">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('register.store') }}">
                     @csrf
 
@@ -134,8 +145,8 @@
                             <label for="rol">Rol</label>
                             <select name="id_rol" id="rol" required>
                                 <option value="">Seleccione un rol</option>
-                                <option value="1">Cliente</option>
-                                <option value="2">Administrador</option>
+                                <option value="2">Cliente</option>
+                                <option value="1">Administrador</option>
                                 <option value="3">Cajero Conductor</option>
                             </select>
                         </div>

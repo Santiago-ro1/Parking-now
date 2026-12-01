@@ -41,6 +41,16 @@
                         <p>Ingresa tus credenciales para acceder a tu cuenta</p>
                     </div>
 
+
+                    @if ($errors->any())
+                        <div style="background:#fee2e2;color:#991b1b;padding:12px;border-radius:8px;margin-bottom:14px;">
+                            <ul style="margin:0;padding-left:18px;">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <form action="{{ route('login.store') }}" method="POST">
                         @csrf
                         <div class="input-group">

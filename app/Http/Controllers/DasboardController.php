@@ -40,6 +40,26 @@ class DasboardController extends Controller
     ->orderByDesc('cupos_reales')
     ->get();
 
+        $tipoVehiculoParam = request('tipo_vehiculo');
+    $tipoFiltro = match (strtolower((string) $tipoVehiculoParam)) {
+        'carro', 'automovil', 'automóvil', '1' => 1,
+        'moto', 'motocicleta', '2' => 2,
+        default => null,
+    };
+    
+    $parqueaderosDisponibles = Parqueadero::query()
+        ->withCount([
+            'bahias as cupos_reales' => function ($query) use ($tipoFiltro) {
+                $query->where('estado', 'Disponible')
+                    ->when($tipoFiltro, function ($q) use ($tipoFiltro) {
+                        $q->where('id_tipo_bahia', $tipoFiltro);
+                    });
+            }
+        ])
+        ->having('cupos_reales', '>', 0)
+        ->orderByDesc('cupos_reales')
+        ->get();
+
     $documentoUsuario = Auth::user()->no_documento ?? ($usuario->no_documento ?? null);
 
     $reservaActiva = null;

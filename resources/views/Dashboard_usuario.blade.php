@@ -81,7 +81,7 @@
         <main class="inicio">
             <div class="principal">
                 <div class="saludo">
-                    <h1>Hola Cristian &#128075;</h1>
+                    <h1>Hola {{$usuario?->primer_nombre ?? ''}} &#128075;</h1>
                     <h2>¿Dónde quieres parquear hoy?</h2>
                 </div>
                 <div class="search"> 
@@ -133,7 +133,7 @@
                                             data-anio="{{ $item->modelo?->anio ?? '' }}"
                                             data-color="{{ $item->color ?? ''}}"
                                         >
-                                            {{ $item->placa}} - {{trim(($item->modelo?->marca ?? '') . ' ' . ($vehiculo->modelo?->modelo ?? '')) }}
+                                            {{ $item->placa}} - {{trim(($item->modelo?->marca ?? '') . ' ' . ($item->modelo?->modelo ?? '')) }}
                                         </option>
                                         @endforeach
                                     </select>
@@ -313,7 +313,7 @@
             
                 <div class="input-group">
                     <label for="placa">Placa</label>
-                    <input type="text" id="placa" name="placa" required placeholder="ej. GMU187" pattern="[A-Z]{3}[0-9]{3}" maxlength="6" title="Tres letras y tres numeros en mayúsculas">
+                    <input type="text" id="placa" name="placa" required placeholder="ej. GMU187" title="Tres letras y tres números en mayúsculas">
                 </div>
             
                 <div class="input-group">

@@ -39,8 +39,19 @@
 
     <main class="contenedor">
 
-        <form class="buscador" action="{{ route('reservas.store') }}" method="POST">
+        @if ($errors->any())
+            <div style="background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:8px;margin-bottom:12px;">
+                <ul style="margin:0;padding-left:18px;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form class="buscador" action="{{ route('reservas.store') }}" method="POST" data-enviar-backend="1">
             @csrf
+            <input type="hidden" name="id_parqueadero" id="input-id-parqueadero" value="{{ $seleccionado['id'] ?? '' }}">
             <div class="campo-busqueda">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input
@@ -199,7 +210,7 @@
 
             <button type="submit" class="boton-buscar">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                Buscar
+                Reservar
             </button>
         </form>
 

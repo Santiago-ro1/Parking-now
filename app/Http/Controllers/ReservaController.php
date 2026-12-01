@@ -6,6 +6,7 @@ use App\Models\Bahia;
 use App\Models\Modelo;
 use App\Models\Reserva;
 use App\Models\Vehiculo;
+use App\Models\Parqueadero;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\DB;
@@ -16,38 +17,37 @@ class ReservaController extends Controller
         $zonaFiltro = trim((string) ($request->input('ubicacion') ?? $request->input('zona') ?? ''));
         $orden = $request->input('orden', 'precio'); // 'precio' | 'disponibilidad'
 
-        // Reemplaza por tu consulta real desde BD si ya tienes modelos/tablas de parqueaderos y bahías
-        $parqueaderos = collect([
-            [
-                'id' => 1,
-                'nombre' => 'Parking Now Centro',
-                'zona' => 'Centro, Bogotá',
-                'tarifa' => 2500,
-                'espacios_disponibles' => 12,
-            ],
-            [
-                'id' => 2,
-                'nombre' => 'Parking Now Chapinero',
-                'zona' => 'Chapinero, Bogotá',
-                'tarifa' => 2000,
-                'espacios_disponibles' => 8,
-            ],
-            [
-                'id' => 3,
-                'nombre' => 'Parking Now Venecia',
-                'zona' => 'Venecia, Bogotá',
-                'tarifa' => 2500,
-                'espacios_disponibles' => 1,
-            ],
-            [
-                'id' => 4,
-                'nombre' => 'Parking Now Sur',
-                'zona' => 'Sur, Bogotá',
-                'tarifa' => 2200,
-                'espacios_disponibles' => 5,
-            ],
-        ]);
+        // 1. Capturamos el tipo de vehículo desde la URL/request (?tipo_vehiculo=Moto o Carro)
+        $tipoInput = strtolower((string) ($request->input('tipo_vehiculo') ?? $request->input('tipo') ?? ''));
+        $tipoId = match ($tipoInput) {
+            'carro', 'automovil', 'automóvil', '1' => 1,
+            'moto', 'motocicleta', '2' => 2,
+            default => null,
+        };
 
+        // 2. Consulta real a BD filtrando las bahías disponibles por estado y tipo
+        $parqueaderos = Parqueadero::with('id_direccion')
+            ->withCount([
+                'bahias as espacios_disponibles' => function ($query) use ($tipoId) {
+                    $query->where('estado', 'Disponible')
+                        ->when($tipoId, function ($q) use ($tipoId) {
+                            $q->where('id_tipo_bahia', $tipoId);
+                        });
+                }
+            ])
+            ->having('espacios_disponibles', '>', 0)
+            ->get()
+            ->map(function ($p) {
+                return [
+                    'id'                   => $p->id_parqueadero,
+                    'nombre'               => $p->nombre,
+                    'zona'                 => $p->id_direccion?->direccion ?? $p->nombre,
+                    'tarifa'               => $p->tarifa ?? 2000,
+                    'espacios_disponibles' => $p->espacios_disponibles,
+                ];
+            });
+
+        // 3. El resto de tu lógica de filtro por zona y orden sigue igual
         if ($zonaFiltro !== '') {
             $needle = mb_strtolower($zonaFiltro);
 
@@ -71,12 +71,11 @@ class ReservaController extends Controller
         return view('Reserva', [
             'parqueaderos' => $parqueaderos,
             'seleccionado' => $seleccionado,
-            'zonaFiltro' => $zonaFiltro,
-            'ordenActual' => $orden,
+            'zonaFiltro'   => $zonaFiltro,
+            'ordenActual'  => $orden,
         ]);
-        // Cambia 'reservas' por el nombre exacto de tu vista Blade si se llama distinto
-        
     }
+
     public function create()
     {
         $bahias = Bahia::with('parqueadero')->where('estado', 'disponible')->get();
@@ -111,7 +110,10 @@ public function store(Request $request)
         'anio'             => 'nullable|integer|min:1980|max:2026',
     ]);
 
-    $noDocumento = $validated['no_documento'] ?? 1033104847;
+    $noDocumento = $validated['no_documento']
+        ?? $request->user()?->usuario?->no_documento
+        ?? $request->user()?->no_documento
+        ?? 1033104847;
 
     $tipoId = $validated['id_tipo_vehiculo'] ?? match (strtolower((string) ($validated['tipo_vehiculo'] ?? ''))) {
         'carro', 'automovil', 'automóvil' => 1,
@@ -121,8 +123,9 @@ public function store(Request $request)
     };
 
     $sinBahias = false;
+    $sinTipoDefinido = false;
 
-    DB::transaction(function () use ($validated, $noDocumento, $tipoId, &$sinBahias) {
+    DB::transaction(function () use ($validated, $noDocumento, &$tipoId, &$sinBahias, &$sinTipoDefinido, &$parqueaderoNombre) {
         $linea = $validated['linea'] ?? $validated['modelo'] ?? null;
 
         $idModelo = null;
@@ -149,17 +152,25 @@ public function store(Request $request)
                 'id_estado'        => 1,
                 'no_documento'     => $noDocumento,
             ]);
-        } elseif (!empty($validated['color']) || $idModelo) {
-            $vehiculoExistente->update(array_filter([
-                'color'     => isset($validated['color']) ? trim($validated['color']) : null,
-                'id_modelo' => $idModelo,
-            ]));
+        } else {
+            // Si el vehículo ya existe y no vino tipo en el request, usamos el tipo registrado del vehículo
+            $tipoId = $tipoId ?? $vehiculoExistente->id_tipo_vehiculo;
+
+            if (!empty($validated['color']) || $idModelo) {
+                $vehiculoExistente->update(array_filter([
+                    'color'     => isset($validated['color']) ? trim($validated['color']) : null,
+                    'id_modelo' => $idModelo,
+                ]));
+            }
+        }
+
+        if (!$tipoId) {
+            $sinTipoDefinido = true;
+            return;
         }
 
         $bahia = Bahia::whereRaw('UPPER(estado) = ?', ['DISPONIBLE'])
-            ->when($tipoId, function ($query) use ($tipoId) {
-                $query->orderByRaw('CASE WHEN id_tipo_bahia = ? THEN 0 ELSE 1 END', [$tipoId]);
-            })
+            ->where('id_tipo_bahia', $tipoId)
             ->orderBy('id_bahia')
             ->lockForUpdate()
             ->first();
@@ -168,6 +179,8 @@ public function store(Request $request)
             $sinBahias = true;
             return;
         }
+
+        $parqueaderoNombre = $bahia->parqueadero?->nombre ?? '';
 
         Reserva::create([
             'fecha_reserva' => now(),
@@ -183,14 +196,27 @@ public function store(Request $request)
         ]);
     });
 
-    if ($sinBahias) {
+    if ($sinTipoDefinido) {
         return back()->withErrors([
-            'id_bahia' => 'No hay bahías disponibles en este momento.',
+            'tipo_vehiculo' => 'No se pudo determinar el tipo de vehículo para asignar una bahía compatible.',
         ])->withInput();
     }
 
-    return redirect()->route('reservas.index')
-                     ->with('success', '¡Reserva creada y bahía asignada automáticamente!');
+    if ($sinBahias) {
+        return back()->withErrors([
+            'id_bahia' => 'No hay bahías disponibles para ese tipo de vehículo en este momento.',
+        ])->withInput();
+    }
+
+    return redirect()
+        ->route('Dashboard_usuario') 
+        ->with('success', '¡Reserva creada y bahía asignada automáticamente!')
+        ->with('reserva_creada', [
+            'parqueadero' => $parqueaderoNombre,
+            'placa'       => $validated['placa'],
+            'fecha'       => $validated['fecha_ingreso'],
+            'hora'        => $validated['hora_ingreso'],
+        ]);
 }
 
     /**
